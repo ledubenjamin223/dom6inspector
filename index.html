@@ -65,55 +65,7 @@
 	<script type="text/javascript" src="scripts/mobile.js?v=30"></script>
 	<!-- /% SCRIPTS TO COMPILE % -->
 
-	<script>
-	$(document).ready(function() {
-		$("#nation").select2({
-		    placeholder: 'any nation'
-		});
-		
-		var newOption = new Option("any nation", "any nation", true, true);
-        $('#nation').append(newOption).trigger('change');
-		var eaOption = new Option("Early era", "EA", false, false);
-        $('#nation').append(eaOption).trigger('change');
-		var maOption = new Option("Middle era", "MA", false, false);
-        $('#nation').append(maOption).trigger('change');
-		var laOption = new Option("Late era", "LA", false, false);
-        $('#nation').append(laOption).trigger('change');
-        
-	});
-	
-	function insertParam(key, value)
-	{
-		key = encodeURI(key); value = encodeURI(value);
-    	var kvp = document.location.search.substr(1).split('&');
-
-    	var i=kvp.length; var x; while(i--) 
-    	{
-        	x = kvp[i].split('=');
-
-        	if (x[0]==key)
-        	{
-            	x[1] = value;
-            	kvp[i] = x.join('=');
-            	break;
-        	}
-    	}
-
-		if(i<0) {kvp[kvp.length] = [key,value].join('=');}
-
-    	//this will reload the page, it's likely better to store this until finished
-    	document.location.search = kvp.join('&'); 
-	}
-	
-	function gup( name, url ) {
-  		if (!url) url = location.href;
-  		name = name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");
-  		var regexS = "[\\?&]"+name+"=([^&#]*)";
-  		var regex = new RegExp( regexS );
-  		var results = regex.exec( url );
-  		return results == null ? null : results[1];
-	}
-	</script>
+	<script type="module" src="/index.ts"></script>
 
 	<!-- MOBILE TOP BAR & BACKDROP -->
 	<div id="mobile-topbar">
@@ -181,7 +133,7 @@
 			<div style="float:right; clear:right">				
 				<a style="display:block; float:right; clear:right" href="?selectmods=1" id="select-mods-link" class="tinylink" title="select mods from a list or load from the local filesystem (reloads page)">[load mods]</a>
 					<br />
-				<a style="display:block; float:right; clear:right"href="" id="permalink" class="tinylink" title="link to this page state (use right click > copy link address to share). Pinned details and search setting are encoded in the url.">[permalink]</a>
+				<a style="display:block; float:right; clear:right" href="" id="permalink" class="tinylink" title="link to this page state (use right click > copy link address to share). Pinned details and search setting are encoded in the url.">[permalink]</a>
 			</div>
 		</div>
 		
@@ -305,7 +257,7 @@
 		<div class="filters-text panel unitview">
 			<input type="button" value="X" class="clear-filters-btn" title="clear filters" />
 
-			Search Units: <input type="text" class="search-box" title="filter by name or find id" id="unitq" //>
+			Search Units: <input type="text" class="search-box" title="filter by name or find id" id="unitq" />
 		</div>
 		<div class="hidden-block">
 			<div class="filters-text properties">
@@ -387,17 +339,10 @@
 			search Events: <input type="text" class="search-box" title="filter by name or find id" id="eventq" />
 			<br/>
 			
-			<label for="loadEvents"><input class="load-events" type='checkbox' value='loadEvents' id='loadEvents' onclick='if (this.checked) insertParam("loadEvents","1"); else insertParam("loadEvents","0");'
+			<label for="loadEvents"><input class="load-events" type='checkbox' value='loadEvents' id='loadEvents'
         	/>Load Events</label>
 			
 		</div>
-		<script>
-			if (gup("loadEvents") == "1") {
-				document.getElementById("loadEvents").checked = true;
-			} else {
-				document.getElementById("loadEvents").checked = false;
-			}
-		</script>
 		<div class="hidden-block">
 			<div class="filters-text properties">
 				<div class = "property panel eventview">
@@ -422,7 +367,7 @@
 		<div class="filters-text  panel wpnview">
 			<input type="button" value="X" class="clear-filters-btn" title="clear filters" />
 
-			Search Wpns: <input type="text" class="search-box" title="filter by name or find id" id="wpnq" //>
+			Search Wpns: <input type="text" class="search-box" title="filter by name or find id" id="wpnq" />
 		</div>
 		<div class="hidden-block">
 			<div class="filters-text properties">
@@ -449,7 +394,7 @@
 		<div class="filters-text  panel armorview">
 			<input type="button" value="X" class="clear-filters-btn" title="clear filters" />
 
-			Search Armor: <input type="text" class="search-box" title="filter by name or find id" id="armorq" //>
+			Search Armor: <input type="text" class="search-box" title="filter by name or find id" id="armorq" />
 		</div>
 		<div class="hidden-block">
 			<div class="filters-text properties">
